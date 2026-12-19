@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kushal Raj Roy · Single-nucleus genomics, ML and agentic AI</title>
+<meta name="description" content="Kushal Raj Roy, PhD student in Integrated Biology at the University of Iowa. Single-nucleus RNA sequencing of the cochlea, machine learning, deep learning and agentic AI.">
+<meta property="og:title" content="Kushal Raj Roy">
+<meta property="og:description" content="Single-nucleus genomics of the inner ear, machine learning, deep learning and agentic AI.">
+<meta property="og:image" content="https://github.com/kroy3.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f6b6b'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23f6f4ef' text-anchor='middle'%3EKR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f4ef; --paper-2:#ece8df; --ink:#16181d; --ink-2:#4a4f59; --rule:#d9d3c7;
+  --accent:#0f6b6b; --accent-soft:#d5e7e4; --warm:#a85a1c;
+  --serif:"Newsreader",Georgia,serif; --sans:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --max:1040px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#111417; --paper-2:#1a1f24; --ink:#e8e6e1; --ink-2:#a3a9b2; --rule:#2c333a; --accent:#5fbfb3; --accent-soft:#16312f; --warm:#e09a5c;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--warm)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono);font-size:.82em;letter-spacing:.01em}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
+nav .brand{font-family:var(--mono);font-size:14px;color:var(--ink);text-decoration:none}
+nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
+nav ul::-webkit-scrollbar{display:none}
+nav a.l{font-size:14px;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+nav a.l:hover{color:var(--accent)}
+
+/* hero */
+header.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--rule)}
+#cells{position:absolute;inset:0;width:100%;height:100%;opacity:.4;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center;padding-top:88px;padding-bottom:88px}
+.avatar{width:132px;height:132px;border-radius:50%;object-fit:cover;border:3px solid var(--paper);box-shadow:0 0 0 1px var(--rule);background:var(--accent-soft)}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(38px,6vw,60px);line-height:1.05;margin:0 0 6px;letter-spacing:-.01em}
+.handle{color:var(--ink-2)}
+.hero p.lede{font-family:var(--serif);font-size:21px;line-height:1.5;max-width:640px;margin:18px 0 22px}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{font-family:var(--mono);font-size:12.5px;padding:5px 10px;border:1px solid var(--rule);border-radius:999px;background:var(--paper);color:var(--ink)}
+.badge b{color:var(--accent);font-weight:500}
+
+/* sections */
+section{padding:84px 0;border-bottom:1px solid var(--rule)}
+.kicker{font-family:var(--mono);font-size:12.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);margin:0 0 10px}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4vw,40px);line-height:1.15;margin:0 0 14px;letter-spacing:-.005em}
+.sub{color:var(--ink-2);max-width:640px;margin:0 0 40px}
+
+/* story */
+.story{display:grid;grid-template-columns:200px 1fr;gap:0 48px}
+.chapter{display:contents}
+.chapter .mark{padding-top:34px;border-top:1px solid var(--rule)}
+.chapter .mark span{display:block;font-family:var(--mono);font-size:12.5px;color:var(--accent)}
+.chapter .mark strong{display:block;font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.3;margin-top:6px}
+.chapter .body{padding:30px 0 6px;border-top:1px solid var(--rule)}
+.chapter:first-child .mark,.chapter:first-child .body{border-top:0;padding-top:4px}
+.body p{font-family:var(--serif);font-size:19.5px;line-height:1.62;margin:0 0 18px;max-width:680px}
+.body .num{font-family:var(--mono);font-size:.8em;background:var(--accent-soft);color:var(--ink);padding:1px 6px;border-radius:4px;white-space:nowrap}
+
+/* research */
+.featured{display:grid;gap:18px}
+.paper{display:grid;grid-template-columns:56px 1fr;gap:20px;padding:24px;border:1px solid var(--rule);border-radius:10px;background:var(--paper)}
+.paper .rank{font-family:var(--serif);font-size:34px;line-height:1;color:var(--accent)}
+.paper h3{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.3;margin:0 0 6px}
+.paper .venue{font-family:var(--mono);font-size:13px;color:var(--ink-2);margin:0 0 10px}
+.paper p{margin:0 0 10px}
+.paper .links a{font-family:var(--mono);font-size:13px;margin-right:16px}
+details.all{margin-top:28px;border-top:1px solid var(--rule);padding-top:18px}
+details.all summary{cursor:pointer;font-family:var(--mono);font-size:14px;color:var(--accent)}
+details.all ol{padding-left:20px;margin:18px 0 0}
+details.all li{margin-bottom:12px}
+details.all li .v{color:var(--ink-2);font-size:15px}
+
+/* skill tree */
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-family:var(--mono);font-size:12.5px;color:var(--ink-2);margin:-20px 0 30px}
+.tree{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.branch{border:1px solid var(--rule);border-radius:10px;padding:20px 18px;background:var(--paper)}
+.branch h3{font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.25;margin:0 0 6px}
+.branch .root{font-family:var(--mono);font-size:12px;color:var(--ink-2);margin:0 0 14px}
+.node{position:relative;padding:10px 0 10px 18px;border-left:1px solid var(--rule)}
+.node::before{content:"";position:absolute;left:-4px;top:17px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.node .n{font-weight:500;font-size:15px;line-height:1.35;display:block}
+.pips{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:2px}
+.node .ev{display:block;font-size:13px;color:var(--ink-2);line-height:1.4;margin-top:2px}
+.node .ev a{color:var(--ink-2)}
+.node .ev a:hover{color:var(--accent)}
+
+/* open source */
+.repos{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.repo{padding:20px;border:1px solid var(--rule);border-radius:10px;background:var(--paper)}
+.repo .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:6px}
+.repo h3{font-family:var(--mono);font-weight:500;font-size:15px;margin:0}
+.status{font-family:var(--mono);font-size:11.5px;padding:2px 8px;border-radius:999px;white-space:nowrap;border:1px solid var(--rule);color:var(--ink-2)}
+.status.ok{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.repo p{margin:0;font-size:15px;color:var(--ink-2)}
+.repo ul{margin:8px 0 0;padding-left:18px;font-size:15px;color:var(--ink-2)}
+h3.group{font-family:var(--mono);font-size:12.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-2);margin:40px 0 14px;font-weight:500}
+
+/* path */
+.path{list-style:none;margin:0;padding:0}
+.path li{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:20px 0;border-top:1px solid var(--rule)}
+.path li:first-child{border-top:0}
+.path .when{font-family:var(--mono);font-size:13px;color:var(--accent);padding-top:3px}
+.path h3{font-family:var(--serif);font-weight:600;font-size:20px;margin:0 0 2px}
+.path p{margin:0;color:var(--ink-2);font-size:15.5px}
+
+/* beyond + contact */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.two p{margin:0 0 14px}
+.contact{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.contact a{font-family:var(--mono);font-size:14px;padding:10px 16px;border:1px solid var(--rule);border-radius:8px;text-decoration:none;color:var(--ink);background:var(--paper)}
+.contact a:hover{border-color:var(--accent);color:var(--accent)}
+footer{padding:36px 0 60px;color:var(--ink-2);font-size:14px}
+
+@media (max-width:900px){
+  .tree{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  nav ul{gap:16px}
+  .hero .wrap{grid-template-columns:1fr;gap:20px;padding-top:56px;padding-bottom:56px}
+  .avatar{width:96px;height:96px}
+  .hero p.lede{font-size:19px}
+  section{padding:60px 0}
+  .story{grid-template-columns:1fr}
+  .chapter .mark{padding-top:28px}
+  .chapter .body{border-top:0;padding-top:10px}
+  .body p{font-size:18px}
+  .tree,.repos,.two{grid-template-columns:1fr}
+  .paper{grid-template-columns:1fr;gap:6px}
+  .path li{grid-template-columns:1fr;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">kroy3</a>
+    <ul>
+      <li><a class="l" href="#story">Story</a></li>
+      <li><a class="l" href="#research">Research</a></li>
+      <li><a class="l" href="#skills">Skills</a></li>
+      <li><a class="l" href="#open-source">Open source</a></li>
+      <li><a class="l" href="#path">Path</a></li>
+      <li><a class="l" href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="cells" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <img class="avatar" src="https://github.com/kroy3.png?size=264" alt="Kushal Raj Roy" onerror="this.style.visibility='hidden'">
+    <div>
+      <h1>Kushal Raj Roy</h1>
+      <div class="handle mono">@kroy3 · Iowa City</div>
+      <p class="lede">PhD student in Integrated Biology at the University of Iowa. I study how the cochlea's blood-labyrinth barrier and its immune cells respond to repeated cisplatin, one nucleus at a time, and I build the machine learning and agentic AI tools that this kind of analysis needs.</p>
+      <div class="badges">
+        <span class="badge"><b>PhD</b> · iBio, University of Iowa</span>
+        <span class="badge"><b>nf-core</b> · scdownstream contributor</span>
+        <span class="badge"><b>scverse</b> · scanpy contributor</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="story">
+  <div class="wrap">
+    <p class="kicker">Story</p>
+    <h2>How I got here, and why I kept trying</h2>
+    <p class="sub">Every move I made was an attempt to close the same gap: between what a population of cells looks like on average and what each cell is actually doing.</p>
+
+    <div class="story">
+
+      <div class="chapter">
+        <div class="mark"><span>01 · Pune</span><strong>Learning the molecule</strong></div>
+        <div class="body">
+          <p>I was born in Sunamganj, in the Sylhet division of Bangladesh, and grew up in Pune, India. I trained first in microbiology (BSc, Savitribai Phule Pune University, 2015 to 2018) and then in biochemistry (MSc, Fergusson College, 2018 to 2020), with a summer research internship in Dr. Pooja Doshi's lab at SPPU.</p>
+          <p>Microbiology taught me to think in populations. Biochemistry taught me that a population is only an average of molecules doing very specific things. That gap, between the population and the molecule, is the question I have been following since.</p>
+        </div>
+      </div>
+
+      <div class="chapter">
+        <div class="mark"><span>02 · Houston</span><strong>One molecule versus a thousand patients</strong></div>
+        <div class="body">
+          <p>At the University of Houston (MS Biochemistry, 2022 to 2025, fully funded) I worked at two scales that could not be further apart. In the Wang Lab, single-molecule FRET let me watch ribosomal translocation one ribosome at a time: very high resolution, very few molecules. On the other hand, TCGA multi-omics work in the Gunaratne Lab gave me thousands of patient profiles, but each one a bulk average over millions of cells.</p>
+          <p>One approach sees the mechanism and misses the population. The other sees the population and blurs the mechanism. Single-cell and single-nucleus sequencing sits exactly between the two, and that is why I moved there. Alongside the research I taught as a graduate teaching assistant and served on the Gulf Coast Consortia steering committee.</p>
+        </div>
+      </div>
+
+      <div class="chapter">
+        <div class="mark"><span>03 · Models</span><strong>Learning to make models honest</strong></div>
+        <div class="body">
+          <p>The computational side grew in parallel. I built graph and transformer models on very different problems: a temporal graph network for Suzuki-Miyaura yield prediction (ReactionForge), E(3)-equivariant networks (EGNN, PaiNN) pretrained across molecular geometries under limited compute, pretrained protein transformers for function prediction, graph attention networks for 3D genome structure (ChromaGraphNet) and multi-omics cancer subtyping (OmicsGraphNet), and XGBoost on miRNA-mRNA integration for breast cancer staging.</p>
+          <p>The staging model is the result I learned the most from. On TCGA-BRCA (<span class="num">n = 1,081</span>) the held-out test AUC was <span class="num">0.687</span>. That is modest, and I report it as modest, because a staging model that looks better on a leaky split is worse than no model in a clinic. Overall, the lesson across all of these projects was the same: the architecture matters less than the structure of the data and the design of the validation.</p>
+        </div>
+      </div>
+
+      <div class="chapter">
+        <div class="mark"><span>04 · Iowa</span><strong>The cochlea, one nucleus at a time</strong></div>
+        <div class="body">
+          <p>In 2026 I joined the iBio PhD program at the University of Iowa, in the Sung Lab (Department of Biology) under Dr. Cathy Yea Won Sung. The cochlea is a hard tissue for genomics. It is small, encased in bone, and its blood-labyrinth barrier is built from rare cell types: the marginal, intermediate and basal cells of the stria vascularis, the endothelium, and perivascular macrophages. Whole cells do not survive dissociation well, so we sequence nuclei.</p>
+          <p>I build the QC and analysis pipeline for a multi-region snRNA-seq dataset spanning the modiolus, spiral lamina, stria vascularis and spiral ligament across repeated cycles of cisplatin. The pipeline covers fixed-threshold QC, doublet removal, ambient RNA correction, reclustering of the CD45+ immune compartment, reference-based label transfer, and pseudobulk differential expression with libraries, not nuclei, as the replicates. This is important because cisplatin is one of the most widely used chemotherapies and the hearing loss it causes is permanent. We still do not know, cell type by cell type, what the barrier does across repeated cycles.</p>
+        </div>
+      </div>
+
+      <div class="chapter">
+        <div class="mark"><span>05 · Decant</span><strong>When the tool becomes the question</strong></div>
+        <div class="body">
+          <p>Nuclei preparations carry a specific failure mode. Ambient RNA released from lysed cells is captured alongside every nucleus, and a strongly expressed transcript from a neighboring cell type can make a population appear that is not really there. Existing tools (SoupX, DecontX, CellBender) estimate contamination well within a channel, but they largely treat spliced and unspliced reads alike and do not carry that uncertainty into downstream differential expression.</p>
+          <p>So I am building <a href="https://github.com/kroy3/Decant">Decant</a>, an R package that targets five gaps: splice-aware correction, decontamination-aware differential expression, hierarchical multi-sample pooling, a structured-soup lysis diagnostic, and genotype-aware contamination estimation. It is in active development, and I will claim it outperforms existing methods only when the benchmarks show it.</p>
+        </div>
+      </div>
+
+      <div class="chapter">
+        <div class="mark"><span>06 · Open source</span><strong>Contributing back</strong></div>
+        <div class="body">
+          <p>Almost every tool I use was written by someone else and shared for free, so I contribute back. In nf-core/scdownstream three of my pull requests are merged: custom CellTypist models (<span class="num">#384</span>), sample sex prediction (<span class="num">#423</span>), and GRNBoost2 gene regulatory network inference (<span class="num">#424</span>). My fix for scanpy issue <span class="num">#1487</span> was accepted into scverse.</p>
+          <p>I have also opened work on Genentech's gReLU (in-silico mutagenesis attributions for TF-MoDISco), SpatialPCA (memory on Visium HD), IGS gEAR, Galaxy tool wrappers, and Anthropic's life-sciences skills marketplace. Reading other people's code at this level taught me more about software design than any course did.</p>
+        </div>
+      </div>
+
+      <div class="chapter">
+        <div class="mark"><span>07 · Agents</span><strong>Delegate or direct?</strong></div>
+        <div class="body">
+          <p>Agentic AI changed how I work, and I wanted to understand it rather than only use it. Our paper in <em>Design and Artificial Intelligence</em> (2026) looks at human-AI co-creation along a directive-delegation spectrum: how much a person instructs versus hands over, and where trust holds or breaks.</p>
+          <p>I carry the same question into practice, writing agent instructions for nf-core and agent skills for life-science workflows. The question I care about is the one the paper asks: for each step of an analysis, when should a scientist delegate, and when should they direct?</p>
+        </div>
+      </div>
+
+      <div class="chapter">
+        <div class="mark"><span>08 · Next</span><strong>Where this is going</strong></div>
+        <div class="body">
+          <p>Long term, I want to build a foundation model for the inner ear, trained on single-nucleus data across development, injury and repair, so that a new cochlear dataset can be annotated and interrogated the way a new protein sequence can be today.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <p class="kicker">Scientific research</p>
+    <h2>Selected publications</h2>
+    <p class="sub">Three papers that best represent the machine learning, multi-omics and agentic AI sides of my work.</p>
+
+    <div class="featured">
+      <article class="paper">
+        <div class="rank">I</div>
+        <div>
+          <h3>Cross-Geometry Pretraining for Equivariant Neural Networks: Improving Molecular Property Prediction Under Computational Constraints</h3>
+          <p class="venue">AIP Advances · 2026</p>
+          <p>Pretraining E(3)-equivariant networks (EGNN, PaiNN) across molecular geometries so that property prediction holds up when compute and labelled data are limited.</p>
+          <div class="links"><a href="https://doi.org/10.1063/5.0317737">DOI 10.1063/5.0317737</a></div>
+        </div>
+      </article>
+      <article class="paper">
+        <div class="rank">II</div>
+        <div>
+          <h3>Leveraging Agentic AI in Human-Computer Co-Creation: Cognitive Barriers, Trust Dynamics, and the Directive-Delegation Spectrum</h3>
+          <p class="venue">Design and Artificial Intelligence (Elsevier / KeAi) · 2026 · Article 100100 · corresponding author</p>
+          <p>How people decide what to hand to an AI agent and what to keep, the cognitive barriers to delegation, and how trust shifts along the spectrum.</p>
+          <div class="links"><a href="https://www.sciencedirect.com/science/article/pii/S305074132600039X">ScienceDirect</a></div>
+        </div>
+      </article>
+      <article class="paper">
+        <div class="rank">III</div>
+        <div>
+          <h3>Decoding Infection Through Multi-Omics: Deep Learning Architectures, Disease Applications, and Transmission Modeling</h3>
+          <p class="venue">Decoding Infection and Transmission (KeAi / Elsevier) · 2026 · first and corresponding author</p>
+          <p>A review of deep learning architectures for multi-omics infection data, their disease applications, and how they connect to transmission modeling.</p>
+          <div class="links"><a href="https://www.sciencedirect.com/science/article/pii/S2949924026000340">ScienceDirect</a></div>
+        </div>
+      </article>
+    </div>
+
+    <details class="all">
+      <summary>All publications (7)</summary>
+      <ol>
+        <li>Cross-Geometry Pretraining for Equivariant Neural Networks. <span class="v"><em>AIP Advances</em>, 2026. <a href="https://doi.org/10.1063/5.0317737">10.1063/5.0317737</a></span></li>
+        <li>Decoding Infection Through Multi-Omics: Deep Learning Architectures, Disease Applications, and Transmission Modeling. <span class="v"><em>Decoding Infection and Transmission</em>, 2026.</span></li>
+        <li>Leveraging Agentic AI in Human-Computer Co-Creation. <span class="v"><em>Design and Artificial Intelligence</em>, 2026, 100100.</span></li>
+        <li>miRNA-mRNA Multi-omics Integration in Breast Cancer Staging. Roy, Das, Jamal. <span class="v"><em>Advances in Biomarker Sciences and Technology</em> 9(1):70-82. <a href="https://doi.org/10.1016/j.abst.2026.06.003">10.1016/j.abst.2026.06.003</a></span></li>
+        <li>Protein Function Prediction with Pretrained Transformers. <span class="v"><em>The EuroBiotech Journal</em>, 2026. <a href="https://doi.org/10.2478/ebtj-2026-0005">10.2478/ebtj-2026-0005</a></span></li>
+        <li>ReactionForge: A Temporal Graph Network for Suzuki-Miyaura Cross-Coupling Yield Prediction. <span class="v"><em>IJCAST</em>, 2026. <a href="https://doi.org/10.1504/IJCAST.2026.10079754">10.1504/IJCAST.2026.10079754</a></span></li>
+        <li>Machine Learning Driven Catalyst Selection: Identifying Nickel's Advantage Over Palladium for Suzuki-Miyaura Cross Coupling. <span class="v"><em>IJCAST</em>, 2026. <a href="https://doi.org/10.1504/IJCAST.2026.10079563">10.1504/IJCAST.2026.10079563</a></span></li>
+      </ol>
+    </details>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <p class="kicker">Technical expertise</p>
+    <h2>Skill tree</h2>
+    <p class="sub">Every node points to where I used it. If there is no evidence, it is not on the tree.</p>
+    <div class="legend"><span><span class="pips">●●●</span> shipped, merged or published</span><span><span class="pips">●●○</span> used in research</span><span><span class="pips">●○○</span> learning now</span></div>
+
+    <div class="tree">
+      <div class="branch">
+        <h3>Single-nucleus genomics</h3>
+        <p class="root">root: snRNA-seq of the cochlea</p>
+        <div class="node"><span class="n">Seurat v5 workflows <span class="pips">●●●</span></span><span class="ev">Multi-region cochlear pipeline</span></div>
+        <div class="node"><span class="n">QC, doublets, ambient RNA <span class="pips">●●●</span></span><span class="ev">DoubletFinder, SoupX, <a href="https://github.com/kroy3/Decant">Decant</a></span></div>
+        <div class="node"><span class="n">Scanpy / AnnData <span class="pips">●●●</span></span><span class="ev"><a href="https://github.com/scverse/scanpy/issues/1487">scanpy #1487</a></span></div>
+        <div class="node"><span class="n">Annotation and label transfer <span class="pips">●●●</span></span><span class="ev">CellTypist models, <a href="https://github.com/nf-core/scdownstream/pull/384">scdownstream #384</a></span></div>
+        <div class="node"><span class="n">Pseudobulk DE and GO enrichment <span class="pips">●●●</span></span><span class="ev">DESeq2, clusterProfiler</span></div>
+        <div class="node"><span class="n">Gene regulatory networks <span class="pips">●●●</span></span><span class="ev">GRNBoost2, <a href="https://github.com/nf-core/scdownstream/pull/424">scdownstream #424</a></span></div>
+        <div class="node"><span class="n">Spatial transcriptomics <span class="pips">●●○</span></span><span class="ev">SpatialPCA on Visium HD</span></div>
+        <div class="node"><span class="n">Trajectory inference <span class="pips">●○○</span></span><span class="ev">Monocle, planned for thesis</span></div>
+      </div>
+
+      <div class="branch">
+        <h3>Machine and deep learning</h3>
+        <p class="root">root: PyTorch, scikit-learn</p>
+        <div class="node"><span class="n">Graph neural networks <span class="pips">●●●</span></span><span class="ev">ReactionForge, ChromaGraphNet, OmicsGraphNet</span></div>
+        <div class="node"><span class="n">E(3)-equivariant networks <span class="pips">●●●</span></span><span class="ev">EGNN, PaiNN, <a href="https://doi.org/10.1063/5.0317737">AIP Advances</a></span></div>
+        <div class="node"><span class="n">Transformers, protein LMs <span class="pips">●●●</span></span><span class="ev"><a href="https://doi.org/10.2478/ebtj-2026-0005">EuroBiotech J.</a></span></div>
+        <div class="node"><span class="n">Multi-omics integration, XGBoost <span class="pips">●●●</span></span><span class="ev">TCGA-BRCA staging, <a href="https://doi.org/10.1016/j.abst.2026.06.003">ABST</a></span></div>
+        <div class="node"><span class="n">DNA sequence models, attribution <span class="pips">●●○</span></span><span class="ev">gReLU, ISM, TF-MoDISco, <a href="https://github.com/Genentech/gReLU/pull/213">PR #213</a></span></div>
+        <div class="node"><span class="n">GPU training on HPC <span class="pips">●●○</span></span><span class="ev">Argon cluster, University of Iowa</span></div>
+      </div>
+
+      <div class="branch">
+        <h3>Agentic AI</h3>
+        <p class="root">root: human-AI co-creation</p>
+        <div class="node"><span class="n">Delegation and trust research <span class="pips">●●●</span></span><span class="ev"><a href="https://www.sciencedirect.com/science/article/pii/S305074132600039X">Design and AI, 2026</a></span></div>
+        <div class="node"><span class="n">Agent instructions (AGENTS.md) <span class="pips">●●○</span></span><span class="ev"><a href="https://github.com/nf-core/agents/pull/23">nf-core/agents #23</a></span></div>
+        <div class="node"><span class="n">Agent skills for life science <span class="pips">●●○</span></span><span class="ev"><a href="https://github.com/anthropics/life-sciences/issues/60">anthropics/life-sciences</a></span></div>
+        <div class="node"><span class="n">Agent-assisted analysis with verification <span class="pips">●●○</span></span><span class="ev">Daily research workflow</span></div>
+      </div>
+
+      <div class="branch">
+        <h3>Pipelines and bench</h3>
+        <p class="root">root: R, Python, Git</p>
+        <div class="node"><span class="n">Nextflow / nf-core <span class="pips">●●●</span></span><span class="ev">3 merged PRs in scdownstream</span></div>
+        <div class="node"><span class="n">Galaxy tool wrappers <span class="pips">●●○</span></span><span class="ev">galaxyproject/tools-iuc</span></div>
+        <div class="node"><span class="n">HPC and remote RStudio <span class="pips">●●●</span></span><span class="ev">Argon, IDAS</span></div>
+        <div class="node"><span class="n">Single-molecule FRET <span class="pips">●●○</span></span><span class="ev">Ribosomal translocation, Wang Lab</span></div>
+        <div class="node"><span class="n">Biochemistry, microbiology <span class="pips">●●●</span></span><span class="ev">BSc, MSc, MS training</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="open-source">
+  <div class="wrap">
+    <p class="kicker">Open source</p>
+    <h2>Code I have contributed to</h2>
+    <p class="sub">Upstream contributions first, then my own projects.</p>
+
+    <div class="repos">
+      <div class="repo">
+        <div class="top"><h3><a href="https://github.com/nf-core/scdownstream">nf-core/scdownstream</a></h3><span class="status ok">3 merged</span></div>
+        <ul>
+          <li><a href="https://github.com/nf-core/scdownstream/pull/384">#384</a> custom CellTypist model files</li>
+          <li><a href="https://github.com/nf-core/scdownstream/pull/423">#423</a> sample sex prediction</li>
+          <li><a href="https://github.com/nf-core/scdownstream/pull/424">#424</a> GRNBoost2 regulatory networks</li>
+        </ul>
+      </div>
+      <div class="repo">
+        <div class="top"><h3><a href="https://github.com/scverse/scanpy">scverse/scanpy</a></h3><span class="status ok">accepted</span></div>
+        <p>Fix for <a href="https://github.com/scverse/scanpy/issues/1487">#1487</a> in <code>filter_rank_genes_groups</code>.</p>
+      </div>
+      <div class="repo">
+        <div class="top"><h3><a href="https://github.com/Genentech/gReLU">Genentech/gReLU</a></h3><span class="status">PR open</span></div>
+        <p><a href="https://github.com/Genentech/gReLU/pull/213">#213</a> ISM attributions for TF-MoDISco with non-positive predictions.</p>
+      </div>
+      <div class="repo">
+        <div class="top"><h3><a href="https://github.com/shangll123/SpatialPCA">shangll123/SpatialPCA</a></h3><span class="status">in progress</span></div>
+        <p>Out-of-memory fix for Visium HD inputs (<a href="https://github.com/shangll123/SpatialPCA/issues/22">#22</a>).</p>
+      </div>
+      <div class="repo">
+        <div class="top"><h3><a href="https://github.com/nf-core/agents">nf-core/agents</a></h3><span class="status">PR open</span></div>
+        <p><a href="https://github.com/nf-core/agents/pull/23">#23</a> making AGENTS.md follow its own prose rules.</p>
+      </div>
+      <div class="repo">
+        <div class="top"><h3><a href="https://github.com/anthropics/life-sciences">anthropics/life-sciences</a></h3><span class="status">issue + fix</span></div>
+        <p>Sample-size calculator: dropout arm totals and t-test versus normal approximation (<a href="https://github.com/anthropics/life-sciences/issues/60">#60</a>).</p>
+      </div>
+      <div class="repo">
+        <div class="top"><h3><a href="https://github.com/IGS/gEAR">IGS/gEAR</a></h3><span class="status">contributed</span></div>
+        <p>Gene expression analysis portal used widely in hearing research.</p>
+      </div>
+      <div class="repo">
+        <div class="top"><h3><a href="https://github.com/galaxyproject/tools-iuc">galaxyproject/tools-iuc</a></h3><span class="status">contributing</span></div>
+        <p>Galaxy tool wrappers.</p>
+      </div>
+    </div>
+
+    <h3 class="group">My own projects</h3>
+    <div class="repos">
+      <div class="repo">
+        <div class="top"><h3><a href="https://github.com/kroy3/Decant">kroy3/Decant</a></h3><span class="status">in development</span></div>
+        <p>Ambient RNA decontamination for scRNA-seq and snRNA-seq: splice-aware, multi-sample, and built to carry uncertainty into differential expression.</p>
+      </div>
+      <div class="repo">
+        <div class="top"><h3><a href="https://github.com/kroy3/primordial-app">Primordial</a></h3><span class="status">in development</span></div>
+        <p>A 3D game about evolution where you play a lineage, not a creature, from the primordial soup to modern antibiotic resistance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="path">
+  <div class="wrap">
+    <p class="kicker">Path</p>
+    <h2>Education and experience</h2>
+    <ul class="path">
+      <li><div class="when">2026 to now</div><div><h3>PhD, Integrated Biology (iBio)</h3><p>University of Iowa · Sung Lab, Department of Biology · cochlear immunology, blood-labyrinth barrier, snRNA-seq</p></div></li>
+      <li><div class="when">2022 to 2025</div><div><h3>MS, Biochemistry</h3><p>University of Houston, fully funded · single-molecule FRET (Wang Lab) · TCGA multi-omics (Gunaratne Lab) · graduate teaching assistant · Gulf Coast Consortia steering committee</p></div></li>
+      <li><div class="when">2018 to 2020</div><div><h3>MSc, Biochemistry</h3><p>Fergusson College, Savitribai Phule Pune University</p></div></li>
+      <li><div class="when">2015 to 2018</div><div><h3>BSc, Microbiology</h3><p>Savitribai Phule Pune University · summer research internship, Dr. Pooja Doshi's lab</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:0">
+  <div class="wrap two">
+    <div>
+      <p class="kicker">Beyond the bench</p>
+      <h2>Outside the lab</h2>
+      <p>I speak Bengali (native), Hindi, Urdu, Marathi, Assamese and English. I play guitar and write song lyrics, and I am building Primordial so that a fifth grader can understand evolution by playing it.</p>
+    </div>
+    <div>
+      <p class="kicker">Find me on</p>
+      <h2>Contact</h2>
+      <p>Open to collaborations on single-nucleus methods, inner ear biology, and AI for science.</p>
+      <div class="contact">
+        <a href="mailto:kushalrajroy1@gmail.com">Email</a>
+        <a href="https://github.com/kroy3">GitHub</a>
+        <a href="https://www.linkedin.com/in/kroy3">LinkedIn</a>
+        <a href="https://orcid.org/0000-0002-4664-7462">ORCID</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr">2026</span> Kushal Raj Roy · Hand-built, hosted on GitHub Pages. The points behind the header are a simulated embedding, not real data.</div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// Hero background: a simulated UMAP-style embedding of drifting "nuclei".
+(function(){
+  const c = document.getElementById('cells');
+  if(!c || !c.getContext) return;
+  const ctx = c.getContext('2d');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const palette = dark
+    ? ['#5fbfb3','#e09a5c','#8fa8d8','#c89ad6','#9cc97a','#d9c36a']
+    : ['#0f6b6b','#a85a1c','#3b5998','#7d4b91','#4f7d32','#9a7b12'];
+  let pts = [], W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  function gauss(){ let u = 0, v = 0; while(!u) u = Math.random(); while(!v) v = Math.random(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+
+  function build(){
+    W = c.clientWidth; H = c.clientHeight;
+    c.width = W*dpr; c.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    pts = [];
+    const n = W < 720 ? 380 : 900;
+    const centers = palette.map(() => ({
+      x: W*(W < 720 ? 0.55 + Math.random()*0.4 : 0.76 + Math.random()*0.2),
+      y: H*(0.15 + Math.random()*0.7),
+      s: 18 + Math.random()*34
+    }));
+    for(let i = 0; i < n; i++){
+      const k = i % centers.length, ce = centers[k];
+      pts.push({x: ce.x + gauss()*ce.s, y: ce.y + gauss()*ce.s*0.8, ox: 0, oy: 0, ph: Math.random()*6.28, col: palette[k], r: 1.2 + Math.random()*1.3});
+    }
+  }
+
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    for(const p of pts){
+      const dx = reduce ? 0 : Math.sin(t*0.0004 + p.ph)*3;
+      const dy = reduce ? 0 : Math.cos(t*0.0003 + p.ph)*3;
+      ctx.globalAlpha = 0.7; ctx.fillStyle = p.col;
+      ctx.beginPath(); ctx.arc(p.x + dx, p.y + dy, p.r, 0, 6.283); ctx.fill();
+    }
+    if(!reduce) requestAnimationFrame(draw);
+  }
+
+  build(); requestAnimationFrame(draw);
+  let to; window.addEventListener('resize', () => { clearTimeout(to); to = setTimeout(() => { build(); if(reduce) draw(0); }, 150); });
+})();
+</script>
+</body>
+</html>
