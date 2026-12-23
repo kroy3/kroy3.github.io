@@ -165,6 +165,27 @@ details.repo li.merged .s::before{background:var(--link)}
 .own{margin-top:72px}
 .own h3{font-weight:700;font-size:var(--s1);margin-bottom:8px}
 
+/* package grid */
+.pkgs{margin:0 0 56px}
+.pkgs>h3{font-weight:750;font-size:var(--s1);margin:0 0 6px}
+.pkgs>.sub{font-size:15px;color:var(--ink-2);margin:0 0 22px;max-width:var(--measure)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.card{display:flex;flex-direction:column;background:var(--wash);border:1px solid var(--rule);border-top:3px solid var(--hema);border-radius:4px;padding:18px 20px 16px}
+.card.mine{border-top-color:var(--deep)}
+.card h4{font-family:var(--display);font-stretch:125%;font-weight:700;font-size:20px;line-height:1.2;margin:0 0 4px;color:var(--hema);overflow-wrap:anywhere}
+.card h4 a{color:inherit;text-decoration:none}
+.card h4 a:hover{color:var(--deep);text-decoration:underline}
+.card .meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-family:var(--display);font-size:13px;color:var(--deep);margin:0 0 10px}
+.card .meta .state{font-size:13px}
+.card .what{font-size:15.5px;line-height:1.5;color:var(--ink-2);margin:0 0 14px;flex:1}
+.card .links{display:flex;flex-wrap:wrap;gap:4px 16px;font-family:var(--display);font-size:14px;font-weight:600;margin:0}
+.grid.compact{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.grid.compact .card{padding:14px 16px 12px}
+.grid.compact .card h4{font-size:16px;font-stretch:110%}
+.grid.compact .card .what{font-size:14.5px;margin-bottom:10px}
+details.ledger{margin-top:8px}
+details.ledger .org:first-of-type{margin-top:32px}
+
 /* path */
 .path{list-style:none;margin:0;padding:0;position:relative}
 .path::before{content:"";position:absolute;left:171px;top:10px;bottom:10px;width:2px;background:var(--hema);opacity:.25}
@@ -258,7 +279,7 @@ footer .wrap::before{content:"";position:absolute;left:28px;right:28px;top:0;bor
       <dl class="facts">
         <dt>Now</dt><dd>PhD student, Integrated Biology, University of Iowa</dd>
         <dt>Lab</dt><dd>Sung Lab, Department of Biology</dd>
-        <dt>Code</dt><dd><a href="https://nf-co.re">nf-core</a> member, with 29 merged pull requests across nf-core, Galaxy, scverse, Genentech and IGS</dd>
+        <dt>Code</dt><dd><a href="https://nf-co.re">nf-core</a> member, with 32 merged pull requests across nf-core, Galaxy, scverse, Genentech and IGS</dd>
       </dl>
     </div>
     <figure class="cochlea">
@@ -290,7 +311,7 @@ footer .wrap::before{content:"";position:absolute;left:28px;right:28px;top:0;bor
       <div class="when"><b>Houston</b><span>2022 to 2025</span></div>
       <div>
         <h3>One molecule versus a thousand patients</h3>
-        <p>At the University of Houston (MS Biochemistry, fully funded) I worked at two scales that could not be further apart. In the Wang Lab, single-molecule FRET let me watch ribosomal translocation one ribosome at a time: very high resolution, very few molecules. On the other hand, TCGA multi-omics work in the Gunaratne Lab gave me thousands of patient profiles, but each one a bulk average over millions of cells.</p>
+        <p>At the University of Houston (MS Biochemistry, fully funded) I worked at two scales that could not be further apart. In the Wang Lab, I studied G domain evolution: one protein domain, in depth. On the other hand, TCGA multi-omics work in the Gunaratne Lab gave me thousands of patient profiles, but each one a bulk average over millions of cells.</p>
         <p>One approach sees the mechanism and misses the population. The other sees the population and blurs the mechanism. Single-cell and single-nucleus sequencing sits exactly between the two, and that is why I moved there. Alongside the research I taught as a graduate teaching assistant and served on the Gulf Coast Consortia steering committee.</p>
       </div>
     </article>
@@ -326,8 +347,8 @@ footer .wrap::before{content:"";position:absolute;left:28px;right:28px;top:0;bor
       <div class="when"><b>Open source</b><span>2026</span></div>
       <div>
         <h3>Contributing back</h3>
-        <p>Almost every tool I use was written by someone else and shared for free, so I contribute back. I am a member of nf-core, where <span class="metric">21</span> of my pull requests are merged: 15 in msproteomics (MSstats contrasts, SDRF bookkeeping, DIA-NN run handling and documentation), 4 in scdownstream (custom CellTypist models, sample sex prediction, GRNBoost2 regulatory networks and gene annotation), and one each in modules and test-datasets.</p>
-        <p>Outside nf-core, four of my Galaxy tool wrappers are merged, including a new scDblFinder tool for doublet detection, along with two scanpy fixes, an in-silico mutagenesis fix in Genentech's gReLU, and a single-nucleus dataset type in IGS gEAR. That is <span class="metric">29</span> merged in total, with 17 more in review in Genentech's decima and phase1b, seurat-wrappers, SpatialPCA, dominoSignal and others. Reading other people's code at this level taught me more about software design than any course did.</p>
+        <p>Almost every tool I use was written by someone else and shared for free, so I contribute back. I am a member of nf-core, where <span class="metric">24</span> of my pull requests are merged: 18 in msproteomics (MSstats contrasts and protein-level statistics, SDRF bookkeeping, DIA-NN and FragPipe run handling, and documentation), 4 in scdownstream (custom CellTypist models, sample sex prediction, GRNBoost2 regulatory networks and gene annotation), and one each in modules and test-datasets.</p>
+        <p>Outside nf-core, four of my Galaxy tool wrappers are merged, including a new scDblFinder tool for doublet detection, along with two scanpy fixes, an in-silico mutagenesis fix in Genentech's gReLU, and a single-nucleus dataset type in IGS gEAR. That is <span class="metric">32</span> merged in total, with 17 more in review in nf-core/lrmetaepigenomics, Genentech's decima and phase1b, seurat-wrappers, SpatialPCA, dominoSignal and others. Reading other people's code at this level taught me more about software design than any course did.</p>
       </div>
     </article>
 
@@ -440,11 +461,11 @@ footer .wrap::before{content:"";position:absolute;left:28px;right:28px;top:0;bor
 
       <div class="group c4">
         <h3>Pipelines and bench</h3>
-        <div class="row"><i class="dot d3"></i><span class="name">Nextflow and nf-core</span><span class="ev">nf-core member, 21 merged pull requests</span></div>
+        <div class="row"><i class="dot d3"></i><span class="name">Nextflow and nf-core</span><span class="ev">nf-core member, 24 merged pull requests</span></div>
         <div class="row"><i class="dot d3"></i><span class="name">Proteomics pipelines</span><span class="ev">DIA-NN, FragPipe, MSstats and SDRF in <a href="https://github.com/nf-core/msproteomics">nf-core/msproteomics</a></span></div>
         <div class="row"><i class="dot d3"></i><span class="name">Galaxy tool wrappers</span><span class="ev">Four merged in <a href="https://github.com/galaxyproject/tools-iuc">tools-iuc</a></span></div>
         <div class="row"><i class="dot d3"></i><span class="name">HPC and remote RStudio</span><span class="ev">Argon and IDAS at Iowa</span></div>
-        <div class="row"><i class="dot d2"></i><span class="name">Single-molecule FRET</span><span class="ev">Ribosomal translocation, Wang Lab</span></div>
+        <div class="row"><i class="dot d2"></i><span class="name">G domain evolution</span><span class="ev">Wang Lab, University of Houston</span></div>
         <div class="row"><i class="dot d3"></i><span class="name">Biochemistry and microbiology</span><span class="ev">BSc, MSc and MS training</span></div>
       </div>
     </div>
@@ -454,22 +475,162 @@ footer .wrap::before{content:"";position:absolute;left:28px;right:28px;top:0;bor
 <section id="open-source" class="g-lilac">
   <div class="wrap">
     <div class="head">
-      <h2>Code I have contributed to</h2>
-      <p>Every pull request I have opened in community tools, merged or still in review, then my own projects.</p>
+      <h2>Code I have built and contributed to</h2>
+      <p>The packages I built, the community packages I contribute to, and every pull request underneath, merged or still in review.</p>
     </div>
     <div class="tally">
-      <p><b>29</b><span>merged pull requests</span></p>
-      <p><b>21</b><span>of them in nf-core</span></p>
+      <p><b>32</b><span>merged pull requests</span></p>
+      <p><b>24</b><span>of them in nf-core</span></p>
       <p><b>17</b><span>open and in review</span></p>
       <p><b>16</b><span>repositories</span></p>
     </div>
-    <p class="asof">Counted from GitHub on December 19, 2026. Pull requests to my own repositories and ones closed without merging are left out.</p>
+    <p class="asof">Counted from GitHub on December 23, 2026. Pull requests to my own repositories, requests to list my own projects, and pull requests closed without merging are left out.</p>
+
+    <div class="pkgs">
+      <h3>Packages I built</h3>
+      <p class="sub">Written and maintained by me. Each card links to its GitHub repository.</p>
+      <ul class="grid">
+        <li class="card mine">
+          <h4><a href="https://github.com/kroy3/primordial-app">Primordial</a></h4>
+          <p class="meta"><span>JavaScript, three.js</span><span class="state done">Live</span></p>
+          <p class="what">A free 3D browser game built on real phage experiments. You play a lineage, not a creature, through eight chapters from the first ocean to antibiotic resistance. Nothing to install, no tracking.</p>
+          <p class="links"><a href="https://github.com/kroy3/primordial-app">GitHub</a><a href="https://kroy3.github.io/primordial-app/">Play in the browser</a></p>
+        </li>
+        <li class="card mine">
+          <h4><a href="https://github.com/kroy3/Decant">Decant</a></h4>
+          <p class="meta"><span>R package</span><span class="state">In development</span></p>
+          <p class="what">Ambient RNA decontamination for scRNA-seq and snRNA-seq: splice-aware, multi-sample, and built to carry uncertainty into differential expression.</p>
+          <p class="links"><a href="https://github.com/kroy3/Decant">GitHub</a><a href="https://decant.readthedocs.io/en/latest/">Docs</a></p>
+        </li>
+        <li class="card mine">
+          <h4><a href="https://github.com/kroy3/GeoShift">GeoShift</a></h4>
+          <p class="meta"><span>Python, PyTorch</span><span class="state done">Published</span></p>
+          <p class="what">Cross-geometry pretraining for E(3)-equivariant networks, so molecular property prediction holds up when compute and labelled data are limited. Code for the AIP Advances paper.</p>
+          <p class="links"><a href="https://github.com/kroy3/GeoShift">GitHub</a><a href="https://doi.org/10.1063/5.0317737">Paper</a></p>
+        </li>
+        <li class="card mine">
+          <h4><a href="https://github.com/kroy3/ReactionForge">ReactionForge</a></h4>
+          <p class="meta"><span>Python, PyTorch Geometric</span><span class="state done">In press</span></p>
+          <p class="what">Graph neural network for Suzuki-Miyaura yield prediction, with a calibrated uncertainty estimate for every prediction.</p>
+          <p class="links"><a href="https://github.com/kroy3/ReactionForge">GitHub</a><a href="https://reactionforge.readthedocs.io/en/latest/">Docs</a><a href="https://doi.org/10.1504/IJCAST.2026.10079754">Paper</a></p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="pkgs">
+      <h3>Packages I contribute to</h3>
+      <p class="sub">Community packages with my merged or open pull requests, most merged first.</p>
+      <ul class="grid compact">
+        <li class="card">
+          <h4><a href="https://github.com/nf-core/msproteomics">nf-core/msproteomics</a></h4>
+          <p class="meta"><span>18 merged</span></p>
+          <p class="what">MSstats contrasts and protein-level statistics, SDRF bookkeeping, DIA-NN and FragPipe run handling, documentation.</p>
+          <p class="links"><a href="https://github.com/nf-core/msproteomics">GitHub</a><a href="https://github.com/nf-core/msproteomics/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
+        </li>
+        <li class="card">
+          <h4><a href="https://github.com/nf-core/scdownstream">nf-core/scdownstream</a></h4>
+          <p class="meta"><span>4 merged, 1 open</span></p>
+          <p class="what">Custom CellTypist models, sample sex prediction, GRNBoost2 networks, gene annotation.</p>
+          <p class="links"><a href="https://github.com/nf-core/scdownstream">GitHub</a><a href="https://github.com/nf-core/scdownstream/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
+        </li>
+        <li class="card">
+          <h4><a href="https://github.com/galaxyproject/tools-iuc">galaxyproject/tools-iuc</a></h4>
+          <p class="meta"><span>4 merged, 1 open</span></p>
+          <p class="what">A new scDblFinder tool, SRA, MultiQC and IQ-TREE fixes; dominoSignal tools in review.</p>
+          <p class="links"><a href="https://github.com/galaxyproject/tools-iuc">GitHub</a><a href="https://github.com/galaxyproject/tools-iuc/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
+        </li>
+        <li class="card">
+          <h4><a href="https://github.com/scverse/scanpy">scverse/scanpy</a></h4>
+          <p class="meta"><span>2 merged</span></p>
+          <p class="what">Dendrograms with unused categories; a clear error for missing genes.</p>
+          <p class="links"><a href="https://github.com/scverse/scanpy">GitHub</a><a href="https://github.com/scverse/scanpy/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
+        </li>
+        <li class="card">
+          <h4><a href="https://github.com/Genentech/gReLU">Genentech/gReLU</a></h4>
+          <p class="meta"><span>1 merged</span></p>
+          <p class="what">In-silico mutagenesis attributions for TF-MoDISco with non-positive predictions.</p>
+          <p class="links"><a href="https://github.com/Genentech/gReLU">GitHub</a><a href="https://github.com/Genentech/gReLU/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
+        </li>
+        <li class="card">
+          <h4><a href="https://github.com/IGS/gEAR">IGS/gEAR</a></h4>
+          <p class="meta"><span>1 merged, 1 open</span></p>
+          <p class="what">A single-nucleus RNA-seq dataset type; salted scrypt password hashing.</p>
+          <p class="links"><a href="https://github.com/IGS/gEAR">GitHub</a><a href="https://github.com/IGS/gEAR/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
+        </li>
+        <li class="card">
+          <h4><a href="https://github.com/nf-core/modules">nf-core/modules</a></h4>
+          <p class="meta"><span>1 merged</span></p>
+          <p class="what">fmhfunprofiler test reference and CSV assertions.</p>
+          <p class="links"><a href="https://github.com/nf-core/modules">GitHub</a><a href="https://github.com/nf-core/modules/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
+        </li>
+        <li class="card">
+          <h4><a href="https://github.com/nf-core/test-datasets">nf-core/test-datasets</a></h4>
+          <p class="meta"><span>1 merged</span></p>
+          <p class="what">fmhfunprofiler demo KO database for module tests.</p>
+          <p class="links"><a href="https://github.com/nf-core/test-datasets">GitHub</a><a href="https://github.com/nf-core/test-datasets/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
+        </li>
+        <li class="card">
+          <h4><a href="https://github.com/nf-core/lrmetaepigenomics">nf-core/lrmetaepigenomics</a></h4>
+          <p class="meta"><span>3 open</span></p>
+          <p class="what">MetaBAT2 bins for GTDB-Tk, 4mC calls from nanomotif, CI on dev.</p>
+          <p class="links"><a href="https://github.com/nf-core/lrmetaepigenomics">GitHub</a><a href="https://github.com/nf-core/lrmetaepigenomics/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
+        </li>
+        <li class="card">
+          <h4><a href="https://github.com/shangll123/SpatialPCA">shangll123/SpatialPCA</a></h4>
+          <p class="meta"><span>3 open</span></p>
+          <p class="what">Highly variable gene selection, covariates kept aligned after QC, a memory fix.</p>
+          <p class="links"><a href="https://github.com/shangll123/SpatialPCA">GitHub</a><a href="https://github.com/shangll123/SpatialPCA/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
+        </li>
+        <li class="card">
+          <h4><a href="https://github.com/FertigLab/dominoSignal">FertigLab/dominoSignal</a></h4>
+          <p class="meta"><span>2 open</span></p>
+          <p class="what">Cluster argument checks; consistent columns when no linkages are found.</p>
+          <p class="links"><a href="https://github.com/FertigLab/dominoSignal">GitHub</a><a href="https://github.com/FertigLab/dominoSignal/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
+        </li>
+        <li class="card">
+          <h4><a href="https://github.com/scverse/scanpy-v1-plotting">scverse/scanpy-v1-plotting</a></h4>
+          <p class="meta"><span>2 open</span></p>
+          <p class="what">stacked_violin with unused categories; an anndata 0.14 deprecation.</p>
+          <p class="links"><a href="https://github.com/scverse/scanpy-v1-plotting">GitHub</a><a href="https://github.com/scverse/scanpy-v1-plotting/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
+        </li>
+        <li class="card">
+          <h4><a href="https://github.com/Genentech/decima">Genentech/decima</a></h4>
+          <p class="meta"><span>1 open</span></p>
+          <p class="what">A warning when variant effects are predicted on a non-hg38 genome.</p>
+          <p class="links"><a href="https://github.com/Genentech/decima">GitHub</a><a href="https://github.com/Genentech/decima/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
+        </li>
+        <li class="card">
+          <h4><a href="https://github.com/Genentech/phase1b">Genentech/phase1b</a></h4>
+          <p class="meta"><span>1 open</span></p>
+          <p class="what">The futility stopping rule in the posterior probability vignette.</p>
+          <p class="links"><a href="https://github.com/Genentech/phase1b">GitHub</a><a href="https://github.com/Genentech/phase1b/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
+        </li>
+        <li class="card">
+          <h4><a href="https://github.com/satijalab/seurat-wrappers">satijalab/seurat-wrappers</a></h4>
+          <p class="meta"><span>1 open</span></p>
+          <p class="what">A Decant vignette for ambient RNA removal on Seurat objects.</p>
+          <p class="links"><a href="https://github.com/satijalab/seurat-wrappers">GitHub</a><a href="https://github.com/satijalab/seurat-wrappers/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
+        </li>
+        <li class="card">
+          <h4><a href="https://github.com/nf-core/agents">nf-core/agents</a></h4>
+          <p class="meta"><span>1 open</span></p>
+          <p class="what">AGENTS.md follows its own prose rules.</p>
+          <p class="links"><a href="https://github.com/nf-core/agents">GitHub</a><a href="https://github.com/nf-core/agents/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
+        </li>
+      </ul>
+    </div>
+
+    <details class="more ledger">
+      <summary>Every pull request, repository by repository</summary>
 
     <div class="org">
       <h3>nf-core <span class="member">Member</span></h3>
       <details class="repo" open>
-        <summary><span class="rname"><a href="https://github.com/nf-core/msproteomics">nf-core/msproteomics</a></span><span class="rcount">15 merged, 3 open</span></summary>
+        <summary><span class="rname"><a href="https://github.com/nf-core/msproteomics">nf-core/msproteomics</a></span><span class="rcount">18 merged</span></summary>
         <ul>
+          <li class="merged"><a href="https://github.com/nf-core/msproteomics/pull/52">#52</a><span class="t">Run MSstats on label-free IonQuant&#x27;s MSstats.csv</span><span class="s">Merged</span></li>
+          <li class="merged"><a href="https://github.com/nf-core/msproteomics/pull/51">#51</a><span class="t">Match the contaminant pattern on protein-group accessions</span><span class="s">Merged</span></li>
+          <li class="merged"><a href="https://github.com/nf-core/msproteomics/pull/50">#50</a><span class="t">Write protein-level summaries and expose dataProcess options</span><span class="s">Merged</span></li>
           <li class="merged"><a href="https://github.com/nf-core/msproteomics/pull/48">#48</a><span class="t">fragpipe_utils closure call compiles on Nextflow 26 (latest-everything failure hidden by continue-on-error)</span><span class="s">Merged</span></li>
           <li class="merged"><a href="https://github.com/nf-core/msproteomics/pull/47">#47</a><span class="t">Pages for the four undocumented local modules (workspace clean and the qpx exports)</span><span class="s">Merged</span></li>
           <li class="merged"><a href="https://github.com/nf-core/msproteomics/pull/46">#46</a><span class="t">FragPipe DIA files get data-independent acquisition in the bookkeeping SDRF</span><span class="s">Merged</span></li>
@@ -485,9 +646,6 @@ footer .wrap::before{content:"";position:absolute;left:28px;right:28px;top:0;bor
           <li class="merged"><a href="https://github.com/nf-core/msproteomics/pull/32">#32</a><span class="t">--ref_condition contrasts use the reference condition</span><span class="s">Merged</span></li>
           <li class="merged"><a href="https://github.com/nf-core/msproteomics/pull/31">#31</a><span class="t">Blank samplesheet fraction is fraction 1, as in parseSamplesheet</span><span class="s">Merged</span></li>
           <li class="merged"><a href="https://github.com/nf-core/msproteomics/pull/30">#30</a><span class="t">Split --fixed_mods/--variable_mods on commas, one SDRF column each</span><span class="s">Merged</span></li>
-          <li class="open"><a href="https://github.com/nf-core/msproteomics/pull/52">#52</a><span class="t">Run MSstats on label-free IonQuant&#x27;s MSstats.csv</span><span class="s">Open</span></li>
-          <li class="open"><a href="https://github.com/nf-core/msproteomics/pull/51">#51</a><span class="t">Match the contaminant pattern on protein-group accessions</span><span class="s">Open</span></li>
-          <li class="open"><a href="https://github.com/nf-core/msproteomics/pull/50">#50</a><span class="t">Write protein-level summaries and expose dataProcess options</span><span class="s">Open</span></li>
         </ul>
       </details>
       <details class="repo" open>
@@ -513,6 +671,14 @@ footer .wrap::before{content:"";position:absolute;left:28px;right:28px;top:0;bor
         </ul>
       </details>
       <details class="repo">
+        <summary><span class="rname"><a href="https://github.com/nf-core/lrmetaepigenomics">nf-core/lrmetaepigenomics</a></span><span class="rcount">3 open</span></summary>
+        <ul>
+          <li class="open"><a href="https://github.com/nf-core/lrmetaepigenomics/pull/5">#5</a><span class="t">Get CI passing on dev (formatting, template files, test snapshot)</span><span class="s">Open</span></li>
+          <li class="open"><a href="https://github.com/nf-core/lrmetaepigenomics/pull/4">#4</a><span class="t">GTDB-Tk finds MetaBAT2 bins and skips the whole-assembly fallback</span><span class="s">Open</span></li>
+          <li class="open"><a href="https://github.com/nf-core/lrmetaepigenomics/pull/2">#2</a><span class="t">Stop relabelling 4mC (21839) calls from nanomotif as 6mA</span><span class="s">Open</span></li>
+        </ul>
+      </details>
+      <details class="repo">
         <summary><span class="rname"><a href="https://github.com/nf-core/agents">nf-core/agents</a></span><span class="rcount">1 open</span></summary>
         <ul>
           <li class="open"><a href="https://github.com/nf-core/agents/pull/23">#23</a><span class="t">Make AGENTS.md follow its own prose rules</span><span class="s">Open</span></li>
@@ -522,8 +688,9 @@ footer .wrap::before{content:"";position:absolute;left:28px;right:28px;top:0;bor
     <div class="org">
       <h3>Galaxy</h3>
       <details class="repo">
-        <summary><span class="rname"><a href="https://github.com/galaxyproject/tools-iuc">galaxyproject/tools-iuc</a></span><span class="rcount">4 merged</span></summary>
+        <summary><span class="rname"><a href="https://github.com/galaxyproject/tools-iuc">galaxyproject/tools-iuc</a></span><span class="rcount">4 merged, 1 open</span></summary>
         <ul>
+          <li class="open"><a href="https://github.com/galaxyproject/tools-iuc/pull/9297">#9297</a><span class="t">Add dominoSignal build and plot tools</span><span class="s">Open</span></li>
           <li class="merged"><a href="https://github.com/galaxyproject/tools-iuc/pull/8978">#8978</a><span class="t">IQ-TREE: pass LSD2 dating options (--date-tip, --date-ci, ...) for both date sources</span><span class="s">Merged</span></li>
           <li class="merged"><a href="https://github.com/galaxyproject/tools-iuc/pull/8977">#8977</a><span class="t">Sra-tools: fix 1-second HTTP read timeout (config value is in ms)</span><span class="s">Merged</span></li>
           <li class="merged"><a href="https://github.com/galaxyproject/tools-iuc/pull/8975">#8975</a><span class="t">MultiQC: stage Qualimap RNASeq output; pair Qualimap files by sample</span><span class="s">Merged</span></li>
@@ -599,23 +766,8 @@ footer .wrap::before{content:"";position:absolute;left:28px;right:28px;top:0;bor
           <li class="open"><a href="https://github.com/FertigLab/dominoSignal/pull/204">#204</a><span class="t">Validate cluster arguments against available clusters</span><span class="s">Open</span></li>
         </ul>
       </details>
-      <details class="repo">
-        <summary><span class="rname"><a href="https://github.com/hezhaobin/C028-Growth-Curve-Analysis-Template">hezhaobin/C028-Growth-Curve-Analysis-Template</a></span><span class="rcount">1 open</span></summary>
-        <ul>
-          <li class="open"><a href="https://github.com/hezhaobin/C028-Growth-Curve-Analysis-Template/pull/1">#1</a><span class="t">Fix the blank comment in the 20260109 reentry notebook</span><span class="s">Open</span></li>
-        </ul>
-      </details>
     </div>
-
-    <div class="own">
-      <table class="repos">
-        <thead><tr><th scope="col">My projects</th><th scope="col">What it is</th><th scope="col">Status</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://github.com/kroy3/Decant">Decant</a></td><td>Ambient RNA decontamination for scRNA-seq and snRNA-seq: splice-aware, multi-sample, and built to carry uncertainty into differential expression</td><td><span class="state">In development</span></td></tr>
-          <tr><td><a href="https://github.com/kroy3/primordial-app">Primordial</a></td><td>A 3D game about evolution where you play a lineage, not a creature, from the primordial soup to modern antibiotic resistance</td><td><span class="state">In development</span></td></tr>
-        </tbody>
-      </table>
-    </div>
+    </details>
   </div>
 </section>
 
@@ -626,7 +778,7 @@ footer .wrap::before{content:"";position:absolute;left:28px;right:28px;top:0;bor
     </div>
     <ol class="path">
       <li><div class="yr">2026 to now</div><i class="pin"></i><div><h3>PhD, Integrated Biology (iBio)</h3><p>University of Iowa, Sung Lab in the Department of Biology. Cochlear immunology, the blood-labyrinth barrier, and single-nucleus RNA sequencing.</p></div></li>
-      <li><div class="yr">2022 to 2025</div><i class="pin"></i><div><h3>MS, Biochemistry</h3><p>University of Houston, fully funded. Single-molecule FRET in the Wang Lab and TCGA multi-omics in the Gunaratne Lab. Graduate teaching assistant and Gulf Coast Consortia steering committee member.</p></div></li>
+      <li><div class="yr">2022 to 2025</div><i class="pin"></i><div><h3>MS, Biochemistry</h3><p>University of Houston, fully funded. G domain evolution in the Wang Lab and TCGA multi-omics in the Gunaratne Lab. Graduate teaching assistant and Gulf Coast Consortia steering committee member.</p></div></li>
       <li><div class="yr">2018 to 2020</div><i class="pin"></i><div><h3>MSc, Biochemistry</h3><p>Fergusson College, Savitribai Phule Pune University.</p></div></li>
       <li><div class="yr">2015 to 2018</div><i class="pin"></i><div><h3>BSc, Microbiology</h3><p>Savitribai Phule Pune University, with a summer research internship in Dr. Pooja Doshi's lab.</p></div></li>
     </ol>
