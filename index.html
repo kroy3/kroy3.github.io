@@ -183,6 +183,13 @@ details.repo li.merged .s::before{background:var(--link)}
 .grid.compact .card{padding:14px 16px 12px}
 .grid.compact .card h4{font-size:16px;font-stretch:110%}
 .grid.compact .card .what{font-size:14.5px;margin-bottom:10px}
+.crew{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px 20px;list-style:none;margin:0;padding:0}
+.crew a{display:flex;align-items:center;gap:12px;font-family:var(--display);font-size:13px;line-height:1.35;color:var(--ink-2);text-decoration:none}
+.crew img{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--wash);box-shadow:0 0 0 2px var(--hema)}
+.crew span{min-width:0}
+.crew b{display:block;font-weight:650;font-size:15px;color:var(--hema);overflow-wrap:anywhere}
+.crew a:hover b{color:var(--deep);text-decoration:underline}
+.pkgs>.join{font-size:15px;color:var(--ink-2);margin:22px 0 0;max-width:var(--measure)}
 details.ledger{margin-top:8px}
 details.ledger .org:first-of-type{margin-top:32px}
 
@@ -232,6 +239,9 @@ footer .wrap::before{content:"";position:absolute;left:28px;right:28px;top:0;bor
   .papers li{grid-template-columns:1fr;gap:10px}
   .papers h3{font-size:20px}
   .tally{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .crew{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+  .crew a{gap:10px}
+  .crew b{font-size:14px}
   .tally p{padding:18px 12px 16px 0}
   details.repo li{grid-template-columns:52px minmax(0,1fr);gap:2px 10px}
   details.repo li .s{grid-column:2}
@@ -279,7 +289,7 @@ footer .wrap::before{content:"";position:absolute;left:28px;right:28px;top:0;bor
       <dl class="facts">
         <dt>Now</dt><dd>PhD student, Integrated Biology, University of Iowa</dd>
         <dt>Lab</dt><dd>Sung Lab, Department of Biology</dd>
-        <dt>Code</dt><dd><a href="https://nf-co.re">nf-core</a> member, with 32 merged pull requests across nf-core, Galaxy, scverse, Genentech and IGS</dd>
+        <dt>Code</dt><dd><a href="https://nf-co.re">nf-core</a> member, with 37 merged pull requests across nf-core, Galaxy, scverse, Genentech and IGS</dd>
       </dl>
     </div>
     <figure class="cochlea">
@@ -347,8 +357,9 @@ footer .wrap::before{content:"";position:absolute;left:28px;right:28px;top:0;bor
       <div class="when"><b>Open source</b><span>2026</span></div>
       <div>
         <h3>Contributing back</h3>
-        <p>Almost every tool I use was written by someone else and shared for free, so I contribute back. I am a member of nf-core, where <span class="metric">24</span> of my pull requests are merged: 18 in msproteomics (MSstats contrasts and protein-level statistics, SDRF bookkeeping, DIA-NN and FragPipe run handling, and documentation), 4 in scdownstream (custom CellTypist models, sample sex prediction, GRNBoost2 regulatory networks and gene annotation), and one each in modules and test-datasets.</p>
-        <p>Outside nf-core, four of my Galaxy tool wrappers are merged, including a new scDblFinder tool for doublet detection, along with two scanpy fixes, an in-silico mutagenesis fix in Genentech's gReLU, and a single-nucleus dataset type in IGS gEAR. That is <span class="metric">32</span> merged in total, with 17 more in review in nf-core/lrmetaepigenomics, Genentech's decima and phase1b, seurat-wrappers, SpatialPCA, dominoSignal and others. Reading other people's code at this level taught me more about software design than any course did.</p>
+        <p>Almost every tool I use was written by someone else and shared for free, so I contribute back. I am a member of nf-core, where <span class="metric">27</span> of my pull requests are merged: 18 in msproteomics (MSstats contrasts and protein-level statistics, SDRF bookkeeping, DIA-NN and FragPipe run handling, and documentation), 4 in scdownstream (custom CellTypist models, sample sex prediction, GRNBoost2 regulatory networks and gene annotation), 3 in lrmetaepigenomics (4mC calls kept as 4mC, MetaBAT2 bins that GTDB-Tk can find, and a passing CI), and one each in modules and test-datasets.</p>
+        <p>Outside nf-core, five of my Galaxy pull requests are merged, including a new scDblFinder tool for doublet detection and dominoSignal tools for ligand-receptor signaling, along with two scanpy fixes, an in-silico mutagenesis fix in Genentech's gReLU, and two changes in IGS gEAR: a single-nucleus dataset type and salted password hashing. That is <span class="metric">37</span> merged in total, with 14 more in review in Genentech's decima and phase1b, seurat-wrappers, SpatialPCA, dominoSignal and others. Reading other people's code at this level taught me more about software design than any course did.</p>
+        <p>It now goes both ways. <a href="https://github.com/kroy3/primordial-app">Primordial</a>, my browser game about evolution, has <span class="metric">59</span> merged pull requests from <span class="metric">13</span> other people, so I now merge other people's work too.</p>
       </div>
     </article>
 
@@ -461,9 +472,9 @@ footer .wrap::before{content:"";position:absolute;left:28px;right:28px;top:0;bor
 
       <div class="group c4">
         <h3>Pipelines and bench</h3>
-        <div class="row"><i class="dot d3"></i><span class="name">Nextflow and nf-core</span><span class="ev">nf-core member, 24 merged pull requests</span></div>
+        <div class="row"><i class="dot d3"></i><span class="name">Nextflow and nf-core</span><span class="ev">nf-core member, 27 merged pull requests</span></div>
         <div class="row"><i class="dot d3"></i><span class="name">Proteomics pipelines</span><span class="ev">DIA-NN, FragPipe, MSstats and SDRF in <a href="https://github.com/nf-core/msproteomics">nf-core/msproteomics</a></span></div>
-        <div class="row"><i class="dot d3"></i><span class="name">Galaxy tool wrappers</span><span class="ev">Four merged in <a href="https://github.com/galaxyproject/tools-iuc">tools-iuc</a></span></div>
+        <div class="row"><i class="dot d3"></i><span class="name">Galaxy tool wrappers</span><span class="ev">Five merged in <a href="https://github.com/galaxyproject/tools-iuc">tools-iuc</a>, including scDblFinder and dominoSignal</span></div>
         <div class="row"><i class="dot d3"></i><span class="name">HPC and remote RStudio</span><span class="ev">Argon and IDAS at Iowa</span></div>
         <div class="row"><i class="dot d2"></i><span class="name">G domain evolution</span><span class="ev">Wang Lab, University of Houston</span></div>
         <div class="row"><i class="dot d3"></i><span class="name">Biochemistry and microbiology</span><span class="ev">BSc, MSc and MS training</span></div>
@@ -479,12 +490,12 @@ footer .wrap::before{content:"";position:absolute;left:28px;right:28px;top:0;bor
       <p>The packages I built, the community packages I contribute to, and every pull request underneath, merged or still in review.</p>
     </div>
     <div class="tally">
-      <p><b>32</b><span>merged pull requests</span></p>
-      <p><b>24</b><span>of them in nf-core</span></p>
-      <p><b>17</b><span>open and in review</span></p>
+      <p><b>37</b><span>merged pull requests</span></p>
+      <p><b>27</b><span>of them in nf-core</span></p>
+      <p><b>14</b><span>open and in review</span></p>
       <p><b>16</b><span>repositories</span></p>
     </div>
-    <p class="asof">Counted from GitHub on December 23, 2026. Pull requests to my own repositories, requests to list my own projects, and pull requests closed without merging are left out.</p>
+    <p class="asof">Counted from GitHub on January 1, 2027. Pull requests to my own repositories, requests to list my own projects, and pull requests closed without merging are left out.</p>
 
     <div class="pkgs">
       <h3>Packages I built</h3>
@@ -518,6 +529,27 @@ footer .wrap::before{content:"";position:absolute;left:28px;right:28px;top:0;bor
     </div>
 
     <div class="pkgs">
+      <h3>People who build Primordial with me</h3>
+      <p class="sub">13 contributors, 59 merged pull requests, counted on January 1, 2027. They worked on keyboard controls, screen-reader support, dark and high-contrast pages, daily-challenge links and tests. Each name opens that person's pull requests.</p>
+      <ul class="crew">
+        <li><a href="https://github.com/kroy3/primordial-app/pulls?q=is%3Apr+is%3Amerged+author%3Ajamalstingray"><img src="https://github.com/jamalstingray.png?size=96" alt="" width="44" height="44" loading="lazy"><span><b>jamalstingray</b>12 merged</span></a></li>
+        <li><a href="https://github.com/kroy3/primordial-app/pulls?q=is%3Apr+is%3Amerged+author%3Aaaditya755"><img src="https://github.com/aaditya755.png?size=96" alt="" width="44" height="44" loading="lazy"><span><b>aaditya755</b>12 merged</span></a></li>
+        <li><a href="https://github.com/kroy3/primordial-app/pulls?q=is%3Apr+is%3Amerged+author%3Azawarudo-coder"><img src="https://github.com/zawarudo-coder.png?size=96" alt="" width="44" height="44" loading="lazy"><span><b>zawarudo-coder</b>9 merged</span></a></li>
+        <li><a href="https://github.com/kroy3/primordial-app/pulls?q=is%3Apr+is%3Amerged+author%3AKaranDev316"><img src="https://github.com/KaranDev316.png?size=96" alt="" width="44" height="44" loading="lazy"><span><b>KaranDev316</b>9 merged</span></a></li>
+        <li><a href="https://github.com/kroy3/primordial-app/pulls?q=is%3Apr+is%3Amerged+author%3AMichelle632"><img src="https://github.com/Michelle632.png?size=96" alt="" width="44" height="44" loading="lazy"><span><b>Michelle632</b>8 merged</span></a></li>
+        <li><a href="https://github.com/kroy3/primordial-app/pulls?q=is%3Apr+is%3Amerged+author%3A73anthonyL"><img src="https://github.com/73anthonyL.png?size=96" alt="" width="44" height="44" loading="lazy"><span><b>73anthonyL</b>2 merged</span></a></li>
+        <li><a href="https://github.com/kroy3/primordial-app/pulls?q=is%3Apr+is%3Amerged+author%3ALazorisnotgood"><img src="https://github.com/Lazorisnotgood.png?size=96" alt="" width="44" height="44" loading="lazy"><span><b>Lazorisnotgood</b>1 merged</span></a></li>
+        <li><a href="https://github.com/kroy3/primordial-app/pulls?q=is%3Apr+is%3Amerged+author%3Akv96"><img src="https://github.com/kv96.png?size=96" alt="" width="44" height="44" loading="lazy"><span><b>kv96</b>1 merged</span></a></li>
+        <li><a href="https://github.com/kroy3/primordial-app/pulls?q=is%3Apr+is%3Amerged+author%3Anamanraii"><img src="https://github.com/namanraii.png?size=96" alt="" width="44" height="44" loading="lazy"><span><b>namanraii</b>1 merged</span></a></li>
+        <li><a href="https://github.com/kroy3/primordial-app/pulls?q=is%3Apr+is%3Amerged+author%3Ajeremyjpj0916"><img src="https://github.com/jeremyjpj0916.png?size=96" alt="" width="44" height="44" loading="lazy"><span><b>jeremyjpj0916</b>1 merged</span></a></li>
+        <li><a href="https://github.com/kroy3/primordial-app/pulls?q=is%3Apr+is%3Amerged+author%3Adharamdan01"><img src="https://github.com/dharamdan01.png?size=96" alt="" width="44" height="44" loading="lazy"><span><b>dharamdan01</b>1 merged</span></a></li>
+        <li><a href="https://github.com/kroy3/primordial-app/pulls?q=is%3Apr+is%3Amerged+author%3Ayuvvalhushcoder"><img src="https://github.com/yuvvalhushcoder.png?size=96" alt="" width="44" height="44" loading="lazy"><span><b>yuvvalhushcoder</b>1 merged</span></a></li>
+        <li><a href="https://github.com/kroy3/primordial-app/pulls?q=is%3Apr+is%3Amerged+author%3AMahak-chauhan"><img src="https://github.com/Mahak-chauhan.png?size=96" alt="" width="44" height="44" loading="lazy"><span><b>Mahak-chauhan</b>1 merged</span></a></li>
+      </ul>
+      <p class="join">Want to join? Start with a <a href="https://github.com/kroy3/primordial-app/labels/good%20first%20issue">good first issue</a>. Primordial is also listed on <a href="https://github.com/up-for-grabs/up-for-grabs.net/pull/6767">up-for-grabs.net</a> and in the <a href="https://github.com/OpenSourceVideoGames/list/pull/170">OpenSourceVideoGames list</a>.</p>
+    </div>
+
+    <div class="pkgs">
       <h3>Packages I contribute to</h3>
       <p class="sub">Community packages with my merged or open pull requests, most merged first.</p>
       <ul class="grid compact">
@@ -528,16 +560,22 @@ footer .wrap::before{content:"";position:absolute;left:28px;right:28px;top:0;bor
           <p class="links"><a href="https://github.com/nf-core/msproteomics">GitHub</a><a href="https://github.com/nf-core/msproteomics/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
         </li>
         <li class="card">
+          <h4><a href="https://github.com/galaxyproject/tools-iuc">galaxyproject/tools-iuc</a></h4>
+          <p class="meta"><span>5 merged</span></p>
+          <p class="what">New scDblFinder and dominoSignal tools; SRA, MultiQC and IQ-TREE fixes.</p>
+          <p class="links"><a href="https://github.com/galaxyproject/tools-iuc">GitHub</a><a href="https://github.com/galaxyproject/tools-iuc/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
+        </li>
+        <li class="card">
           <h4><a href="https://github.com/nf-core/scdownstream">nf-core/scdownstream</a></h4>
           <p class="meta"><span>4 merged, 1 open</span></p>
           <p class="what">Custom CellTypist models, sample sex prediction, GRNBoost2 networks, gene annotation.</p>
           <p class="links"><a href="https://github.com/nf-core/scdownstream">GitHub</a><a href="https://github.com/nf-core/scdownstream/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
         </li>
         <li class="card">
-          <h4><a href="https://github.com/galaxyproject/tools-iuc">galaxyproject/tools-iuc</a></h4>
-          <p class="meta"><span>4 merged, 1 open</span></p>
-          <p class="what">A new scDblFinder tool, SRA, MultiQC and IQ-TREE fixes; dominoSignal tools in review.</p>
-          <p class="links"><a href="https://github.com/galaxyproject/tools-iuc">GitHub</a><a href="https://github.com/galaxyproject/tools-iuc/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
+          <h4><a href="https://github.com/nf-core/lrmetaepigenomics">nf-core/lrmetaepigenomics</a></h4>
+          <p class="meta"><span>3 merged, 1 open</span></p>
+          <p class="what">MetaBAT2 bins for GTDB-Tk, 4mC calls from nanomotif, CI on dev.</p>
+          <p class="links"><a href="https://github.com/nf-core/lrmetaepigenomics">GitHub</a><a href="https://github.com/nf-core/lrmetaepigenomics/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
         </li>
         <li class="card">
           <h4><a href="https://github.com/scverse/scanpy">scverse/scanpy</a></h4>
@@ -546,16 +584,16 @@ footer .wrap::before{content:"";position:absolute;left:28px;right:28px;top:0;bor
           <p class="links"><a href="https://github.com/scverse/scanpy">GitHub</a><a href="https://github.com/scverse/scanpy/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
         </li>
         <li class="card">
+          <h4><a href="https://github.com/IGS/gEAR">IGS/gEAR</a></h4>
+          <p class="meta"><span>2 merged</span></p>
+          <p class="what">A single-nucleus RNA-seq dataset type; salted scrypt password hashing.</p>
+          <p class="links"><a href="https://github.com/IGS/gEAR">GitHub</a><a href="https://github.com/IGS/gEAR/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
+        </li>
+        <li class="card">
           <h4><a href="https://github.com/Genentech/gReLU">Genentech/gReLU</a></h4>
           <p class="meta"><span>1 merged</span></p>
           <p class="what">In-silico mutagenesis attributions for TF-MoDISco with non-positive predictions.</p>
           <p class="links"><a href="https://github.com/Genentech/gReLU">GitHub</a><a href="https://github.com/Genentech/gReLU/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
-        </li>
-        <li class="card">
-          <h4><a href="https://github.com/IGS/gEAR">IGS/gEAR</a></h4>
-          <p class="meta"><span>1 merged, 1 open</span></p>
-          <p class="what">A single-nucleus RNA-seq dataset type; salted scrypt password hashing.</p>
-          <p class="links"><a href="https://github.com/IGS/gEAR">GitHub</a><a href="https://github.com/IGS/gEAR/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
         </li>
         <li class="card">
           <h4><a href="https://github.com/nf-core/modules">nf-core/modules</a></h4>
@@ -568,12 +606,6 @@ footer .wrap::before{content:"";position:absolute;left:28px;right:28px;top:0;bor
           <p class="meta"><span>1 merged</span></p>
           <p class="what">fmhfunprofiler demo KO database for module tests.</p>
           <p class="links"><a href="https://github.com/nf-core/test-datasets">GitHub</a><a href="https://github.com/nf-core/test-datasets/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
-        </li>
-        <li class="card">
-          <h4><a href="https://github.com/nf-core/lrmetaepigenomics">nf-core/lrmetaepigenomics</a></h4>
-          <p class="meta"><span>3 open</span></p>
-          <p class="what">MetaBAT2 bins for GTDB-Tk, 4mC calls from nanomotif, CI on dev.</p>
-          <p class="links"><a href="https://github.com/nf-core/lrmetaepigenomics">GitHub</a><a href="https://github.com/nf-core/lrmetaepigenomics/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
         </li>
         <li class="card">
           <h4><a href="https://github.com/shangll123/SpatialPCA">shangll123/SpatialPCA</a></h4>
@@ -594,6 +626,12 @@ footer .wrap::before{content:"";position:absolute;left:28px;right:28px;top:0;bor
           <p class="links"><a href="https://github.com/scverse/scanpy-v1-plotting">GitHub</a><a href="https://github.com/scverse/scanpy-v1-plotting/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
         </li>
         <li class="card">
+          <h4><a href="https://github.com/nf-core/agents">nf-core/agents</a></h4>
+          <p class="meta"><span>2 open</span></p>
+          <p class="what">AGENTS.md follows its own prose rules; a skill for small, focused pipeline changes.</p>
+          <p class="links"><a href="https://github.com/nf-core/agents">GitHub</a><a href="https://github.com/nf-core/agents/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
+        </li>
+        <li class="card">
           <h4><a href="https://github.com/Genentech/decima">Genentech/decima</a></h4>
           <p class="meta"><span>1 open</span></p>
           <p class="what">A warning when variant effects are predicted on a non-hg38 genome.</p>
@@ -610,12 +648,6 @@ footer .wrap::before{content:"";position:absolute;left:28px;right:28px;top:0;bor
           <p class="meta"><span>1 open</span></p>
           <p class="what">A Decant vignette for ambient RNA removal on Seurat objects.</p>
           <p class="links"><a href="https://github.com/satijalab/seurat-wrappers">GitHub</a><a href="https://github.com/satijalab/seurat-wrappers/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
-        </li>
-        <li class="card">
-          <h4><a href="https://github.com/nf-core/agents">nf-core/agents</a></h4>
-          <p class="meta"><span>1 open</span></p>
-          <p class="what">AGENTS.md follows its own prose rules.</p>
-          <p class="links"><a href="https://github.com/nf-core/agents">GitHub</a><a href="https://github.com/nf-core/agents/pulls?q=is%3Apr+author%3Akroy3">My pull requests</a></p>
         </li>
       </ul>
     </div>
@@ -671,16 +703,18 @@ footer .wrap::before{content:"";position:absolute;left:28px;right:28px;top:0;bor
         </ul>
       </details>
       <details class="repo">
-        <summary><span class="rname"><a href="https://github.com/nf-core/lrmetaepigenomics">nf-core/lrmetaepigenomics</a></span><span class="rcount">3 open</span></summary>
+        <summary><span class="rname"><a href="https://github.com/nf-core/lrmetaepigenomics">nf-core/lrmetaepigenomics</a></span><span class="rcount">3 merged, 1 open</span></summary>
         <ul>
-          <li class="open"><a href="https://github.com/nf-core/lrmetaepigenomics/pull/5">#5</a><span class="t">Get CI passing on dev (formatting, template files, test snapshot)</span><span class="s">Open</span></li>
-          <li class="open"><a href="https://github.com/nf-core/lrmetaepigenomics/pull/4">#4</a><span class="t">GTDB-Tk finds MetaBAT2 bins and skips the whole-assembly fallback</span><span class="s">Open</span></li>
-          <li class="open"><a href="https://github.com/nf-core/lrmetaepigenomics/pull/2">#2</a><span class="t">Stop relabelling 4mC (21839) calls from nanomotif as 6mA</span><span class="s">Open</span></li>
+          <li class="open"><a href="https://github.com/nf-core/lrmetaepigenomics/pull/6">#6</a><span class="t">Check that 4mC calls are not relabelled as 6mA</span><span class="s">Open</span></li>
+          <li class="merged"><a href="https://github.com/nf-core/lrmetaepigenomics/pull/5">#5</a><span class="t">Get CI passing on dev (formatting, template files, test snapshot)</span><span class="s">Merged</span></li>
+          <li class="merged"><a href="https://github.com/nf-core/lrmetaepigenomics/pull/4">#4</a><span class="t">GTDB-Tk finds MetaBAT2 bins and skips the whole-assembly fallback</span><span class="s">Merged</span></li>
+          <li class="merged"><a href="https://github.com/nf-core/lrmetaepigenomics/pull/2">#2</a><span class="t">Stop relabelling 4mC (21839) calls from nanomotif as 6mA</span><span class="s">Merged</span></li>
         </ul>
       </details>
       <details class="repo">
-        <summary><span class="rname"><a href="https://github.com/nf-core/agents">nf-core/agents</a></span><span class="rcount">1 open</span></summary>
+        <summary><span class="rname"><a href="https://github.com/nf-core/agents">nf-core/agents</a></span><span class="rcount">2 open</span></summary>
         <ul>
+          <li class="open"><a href="https://github.com/nf-core/agents/pull/24">#24</a><span class="t">Add focused-pipeline-changes skill</span><span class="s">Open</span></li>
           <li class="open"><a href="https://github.com/nf-core/agents/pull/23">#23</a><span class="t">Make AGENTS.md follow its own prose rules</span><span class="s">Open</span></li>
         </ul>
       </details>
@@ -688,9 +722,9 @@ footer .wrap::before{content:"";position:absolute;left:28px;right:28px;top:0;bor
     <div class="org">
       <h3>Galaxy</h3>
       <details class="repo">
-        <summary><span class="rname"><a href="https://github.com/galaxyproject/tools-iuc">galaxyproject/tools-iuc</a></span><span class="rcount">4 merged, 1 open</span></summary>
+        <summary><span class="rname"><a href="https://github.com/galaxyproject/tools-iuc">galaxyproject/tools-iuc</a></span><span class="rcount">5 merged</span></summary>
         <ul>
-          <li class="open"><a href="https://github.com/galaxyproject/tools-iuc/pull/9297">#9297</a><span class="t">Add dominoSignal build and plot tools</span><span class="s">Open</span></li>
+          <li class="merged"><a href="https://github.com/galaxyproject/tools-iuc/pull/9297">#9297</a><span class="t">Add dominoSignal build and plot tools</span><span class="s">Merged</span></li>
           <li class="merged"><a href="https://github.com/galaxyproject/tools-iuc/pull/8978">#8978</a><span class="t">IQ-TREE: pass LSD2 dating options (--date-tip, --date-ci, ...) for both date sources</span><span class="s">Merged</span></li>
           <li class="merged"><a href="https://github.com/galaxyproject/tools-iuc/pull/8977">#8977</a><span class="t">Sra-tools: fix 1-second HTTP read timeout (config value is in ms)</span><span class="s">Merged</span></li>
           <li class="merged"><a href="https://github.com/galaxyproject/tools-iuc/pull/8975">#8975</a><span class="t">MultiQC: stage Qualimap RNASeq output; pair Qualimap files by sample</span><span class="s">Merged</span></li>
@@ -739,10 +773,10 @@ footer .wrap::before{content:"";position:absolute;left:28px;right:28px;top:0;bor
     <div class="org">
       <h3>Other labs and tools</h3>
       <details class="repo">
-        <summary><span class="rname"><a href="https://github.com/IGS/gEAR">IGS/gEAR</a></span><span class="rcount">1 merged, 1 open</span></summary>
+        <summary><span class="rname"><a href="https://github.com/IGS/gEAR">IGS/gEAR</a></span><span class="rcount">2 merged</span></summary>
         <ul>
           <li class="merged"><a href="https://github.com/IGS/gEAR/pull/1363">#1363</a><span class="t">Add single-nucleus RNA-seq dataset type (#1345)</span><span class="s">Merged</span></li>
-          <li class="open"><a href="https://github.com/IGS/gEAR/pull/1366">#1366</a><span class="t">Hash passwords with salted scrypt (#1350)</span><span class="s">Open</span></li>
+          <li class="merged"><a href="https://github.com/IGS/gEAR/pull/1366">#1366</a><span class="t">Hash passwords with salted scrypt (#1350)</span><span class="s">Merged</span></li>
         </ul>
       </details>
       <details class="repo">
